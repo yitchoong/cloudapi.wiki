@@ -88,7 +88,7 @@ In this scenario, the prospect document does not have any family members related
 
 As an example, a mockup of the screen might look like the following
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/screens/quote-insurance-roles.png )
+![](https://github.com/yitchoong/cloudapi/blob/master/assets/screens/quote-insurance-roles.png )
 
 ##### 2.2 Select the Main Product
 
@@ -100,7 +100,7 @@ The call to validateInsured (step 5) is to check that the life assured is compat
 
 An example mockup of the screen might look like the following:
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/screens/quote-select-main-product.png )
+![](https://github.com/yitchoong/cloudapi/blob/master/assets/screens/quote-select-main-product.png )
 
 During the quotation process, there will be a need to calculate the premium or monthly cost of insurance for the products. The factors used to determine the appropriate rate can include the age, gender, risk class, smoking status, etc. In order to ensure that these calculations can be done, these attributes of the person must be present in the life assured's record. This is part of the compatibility check that is performed by the validateInsured validator.
 
@@ -125,7 +125,7 @@ The language for the error message will be determined based on the header parame
 
 A mockup sample of the main input screen might look the following:
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/screens/quote-main-input.png )
+![](https://github.com/yitchoong/cloudapi/blob/master/assets/screens/quote-main-input.png )
 
 ##### 2.4 Riders Input
 
@@ -143,7 +143,7 @@ Apart from calculating the premium and displaying the results to the user, the f
 In this example, when the user is happy with the selected riders, validation is done to ensure that all the inputs for the selected riders are valid. Of course this validation can be done after the input for each of the selected rider is complete. The validation for each of the rider is similar to that of the main product, i.e. check that the sum assured is within range, the age limits are with range, and premiums are within range.
 
 The following is a mockup of a riders input UI.
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/screens/quote-riders-input.png )
+![](https://github.com/yitchoong/cloudapi/blob/master/assets/screens/quote-riders-input.png )
 
 
 ##### 2.5 Illustration
@@ -160,11 +160,11 @@ Optionally, the intermediary can choose to persist the quote. In this example, t
 
 The following is a sample mockup of the summary screen.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/screens/quote-summary-1.png )
+![](https://github.com/yitchoong/cloudapi/blob/master/assets/screens/quote-summary-1.png )
 
 In the sample, when the preview button is tapped, it will preview the table of benefits.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/screens/quote-summary-2.png )
+![](https://github.com/yitchoong/cloudapi/blob/master/assets/screens/quote-summary-2.png )
 
 ##### 2.6 Top-ups & Withdrawals
 
@@ -184,7 +184,7 @@ In this sequence diagram, the calls to POST /products/5312/validators/validateTo
 
 The following is a sample mockup of the topups & withdrawals UI.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/screens/quote-topups-withdrawals.png )
+![](https://github.com/yitchoong/cloudapi/blob/master/assets/screens/quote-topups-withdrawals.png )
 
 
 ##### 2.7 Fund Allocations
@@ -198,6 +198,6 @@ The call to validateFunds will trigger checks on the minimum fund allocation per
 
 The following is a sample mockup of a fund allocation screen.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/screens/quote-fund-allocations.png )
+![](https://github.com/yitchoong/cloudapi/blob/master/assets/screens/quote-fund-allocations.png )
 
 At this stage, we are back to the point where are able to generate the illustration. The flow is exactly the same, just that the content is different, i.e. the illustration fields to preview are different, the template for the illustration is different as well.  Please refer to sequence diagram 7.0 Preview - Table of Benefits
