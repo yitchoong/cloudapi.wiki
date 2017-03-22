@@ -2,7 +2,7 @@
 | Date    | Author    | Version    | Description                         |
 |---------|-----------|------------|-------------------------------------|
 | Mar 13 2017 | eBao - PBU Life  | 0.0.1     | Initial version
-| Mar 22 2017 | eBao - PBU Life  | 0.0.2     | Separate in separate wiki pages
+| Mar 22 2017 | eBao - PBU Life  | 0.0.2     | Separate wiki pages
 
 ### <a name="intro">1.0 Introduction   </a>
 
