@@ -82,8 +82,8 @@ To aid in the understanding of the available APIs, we will discuss example use c
 
 The follow the following links for the discussion on the various use cases.
 
-* [Prospects](https://github.com/yitchoong/cloudapi/wiki/prospects.md)
-* [Products](https://github.com/yitchoong/cloudapi/wiki/products.md)
-* [Quotation](https://github.com/yitchoong/cloudapi/wiki/quotations.md)
-* [Proposals](https://github.com/yitchoong/cloudapi/wiki/proposals.md)
-* [Needs Analysis](https://github.com/yitchoong/cloudapi/wiki/fna.md)
+* [Prospects](https://github.com/yitchoong/cloudapi/wiki/Prospect)
+* [Products](https://github.com/yitchoong/cloudapi/wiki/Product)
+* [Quotation](https://github.com/yitchoong/cloudapi/wiki/Quotation)
+* [Proposals](https://github.com/yitchoong/cloudapi/wiki/Proposal)
+* [Needs Analysis](https://github.com/yitchoong/cloudapi/wiki/FNA)
