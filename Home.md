@@ -14,20 +14,50 @@ There are a number of activities in the insurance product sales cycle and the se
  * Contact / Prospect  
  * Fact Find (Financial Needs Analysis aka FNA
  * Quotation
- * Proposal 
+ * Proposal
  * Submission
 
 To support these activities, there are a number of primary business objects, namely:
- * Prospects
- * Insurers
- * Packages
- * Products
- * FNAs
- * Quotes
- * Proposals
- * Submissions
 
-At the present time, we are excluding Activity Tracking as it is deemed that this is not insurance specific and the application developers can use other solutions.  
+ * Prospect
+
+   Customer that is purchasing life insurance
+   <br />
+ * Insurer
+
+   The company that is "manufacturing" the life insurance product
+   <br />
+ * Package
+
+   This represents a sales package which is a bundle of products that are designed to be sold together.
+   <br />
+
+ * Product
+
+   This refers to the insurance product.
+   <br />
+
+ * FNA
+
+   Financial Needs Analysis is the process whereby an intermediary will discuss the various needs of the customer, so as to find the best product fit for the customer.
+   <br />
+
+ * Quote
+
+   A quote is a document with details of proposal insurance. Includes information about the life assureds, the main product, riders, top-ups, withdrawals, and fund allocations. This information is used to generate a illustration containing the table of benefits that the customer will receive if they purchase the proposed insurance.
+   <br />
+
+ * Proposal
+   An application to the insurer for a new policy. It contains details of the proposed insurance, the personal information about the policyholder, life assured and optionally the beneficiaries. It also contains the health declaration of the proposal and life assured. It also carries the customer signatures together with the agent's signature to signify intent to purchase the proposed insurance.
+   <br />
+
+ * Submission
+
+   This refers to the electronic submission of the proposal and supporting addendums to the insurer.
+
+At the present time, we are excluding Activity Tracking as it is deemed that this is not insurance specific and the application developers can use other solutions.
+
+These common business objects form the core resources in the eBaoTech Cloud APIs.
 
 ### <a name="assumptions">2.0 Assumptions & Constraints</a>
 
@@ -44,7 +74,7 @@ The eBaoTech Cloud services are organized by domains. The domains are:
 * Proposal
 * Financial Needs Analysis
 
-Please refer to the [specification](http://swagger.ebaocloud.li) for the available services under each of the domains.
+Please refer to the [specification](http://swagger.ebaocloud.life) for the available services under each of the domains.
 
 The purpose of this document is to supplement the API specification, so as to make it easier to understand how the API services can be used to build front end applications that are targeted at the life insurance sales process.
 
@@ -52,8 +82,8 @@ To aid in the understanding of the available APIs, we will discuss example use c
 
 The follow the following links for the discussion on the various use cases.
 
-* [Prospects](https://github.com/yitchoong/cloudapi/wiki/Prospect)
-* [Products](https://github.com/yitchoong/cloudapi/wiki/Product)
-* [Quotation](https://github.com/yitchoong/cloudapi/wiki/Quotation)
-* [Proposals](https://github.com/yitchoong/cloudapi/wiki/Proposal)
-* [Needs Analysis](https://github.com/yitchoong/cloudapi/wiki/FNA)
+* [Prospects](https://github.com/yitchoong/cloudapi/wiki/prospects.md)
+* [Products](https://github.com/yitchoong/cloudapi/wiki/products.md)
+* [Quotation](https://github.com/yitchoong/cloudapi/wiki/quotations.md)
+* [Proposals](https://github.com/yitchoong/cloudapi/wiki/proposals.md)
+* [Needs Analysis](https://github.com/yitchoong/cloudapi/wiki/fna.md)
