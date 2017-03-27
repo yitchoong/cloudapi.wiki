@@ -151,16 +151,16 @@ Based on the above, let us look explore in more detail, how the product services
 ##### 2.1 Browse Packages
 Let us start the scenario where the intermediary (broker) taps on the quote module of the front end application.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b2.png?0.4101861574188279)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b0.png?0.8478065718323538)  
 In this case, the UI will render the first 20 packages. Assuming that these are not the packages that the user wants, he/she then looks for packages offered by the Careful Insurer. He uses the "Advanced Search" link.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b10.png?0.7523396176374362)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b2.png?0.25029258271708055)  
 
 ##### 2.2 Explore Package
 
 We have now narrowed the list of packages that the user is interested in. The user may see a package that looks promising and chooses to select it for more details.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b1.png?0.45635430940028354)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b1.png?0.5027928219763678)  
 
 In this sequence diagram, the user selected the Careful Term Life package to explore further. The package will have information about the package main product as well as the package riders. When the user drills down on the main or riders in the package, it will get the additional textual write up about the product. This can include information about the underwriting rules, the benefits of the package products as well as the terms and conditions. All these provide information for the user to understand the products in the package.
 
@@ -168,7 +168,7 @@ In this sequence diagram, the user selected the Careful Term Life package to exp
 
 The front end application may also provide a feature whereby the user can "remember" the package by allowing the user to tag a package as favourite. This will allow it it be quickly found in the future by doing a search of the favorite packages. To search for favourite packages use the GET /packages?favourite end point.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b0.png?0.04753513849244295)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b8.png?0.3332578998295783)  
 
 Removing a package from being a favourite can be done with the following end point. DELETE /pacakges/9101/favourite
 
@@ -176,7 +176,7 @@ Removing a package from being a favourite can be done with the following end poi
 
 Let us continue with the user deciding to proceed and selects the Careful Term Life product. The front end application starts with retrieving the initial quote data for the selected package.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b7.png?0.5744173474024765)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b11.png?0.24932973370422862)  
 In step 4 of our scenario, the front end application renders the Policyholder and Life assured UI. The user can enter the details about the policyholder and life assured. Alternatively, the user can import the information from the prospect database. This is the the path taken in the above sequence diagram.
 
 In this scenario, the imported prospect has one family member. As such, the user is required to select who is the life assured for the quote via the Insurance Roles page. Here, the user chooses the prospect (Tang Meng) to be the policyholder and life assured. If there were no family members, front end navigation can be simplified to skip the Insurance Roles page. Please refer to the use case section for the sample mock up screens.
@@ -188,13 +188,13 @@ Continuing with the scenario, we now have the selected package (and thus the mai
 
 How are these field names useful? It helps the front end to dynamically decide on the input fields to display to the user. These dynamic fields can be a challenge when developing the front end application. A possible implementation is for the front end to allow for the data capture of the entire set of fields, for the supported products. The entire set of dynamic fields should be a manageable number(in the tens). At runtime, after getting the list of field names, the front end application can decide to show only the required fields or perhaps hide the unwanted fields.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b4.png?0.6093705958987155)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b4.png?0.8466777267052343)  
 
 In the sequence diagram above, there are two calls to the product services. The first call is to calculate the premium for the main product based on the inputs provided. For this call, the response is the same as the input provided, with the addition of the firstYearPremium field for the main product.
 
 The second call to the validateMain validator is to ensure that all the captured input is valid. In our example, all is well, and a HTTP 200 is returned. If however, the validation fails, the sequence diagram would be as follows:
 
-![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b5.png?0.6124679527723169)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b5.png?0.4508702244364329)  
 
 When validation fails, the product service will return a status code of 400 and the payload will have an object identifying the validator that triggered the error together with the error messages. In this case, we only called one validator (validateMain), so the errors are related to this validator. The products validation services do allow for an ad-hoc mechanism to trigger more than one validator in one request (see validateTopups and validateWithdrawals later in this section). As a result, the error response object is designed to handle multiple validators, each with their own error messages.
 
@@ -205,7 +205,7 @@ The language for the error message will be determined based on the header parame
 At this stage of the quotation process, the information about the life assureds and the main product have been captured. The front end application would be deciding on how to render the riders page. As part of the preparation, it will have to make a call to the product services to determine what are the riders that can be attached to the main product. To determine the attachable (applicable) riders, the front end application has to provide details about the main product and the list of insureds.
 
 
-![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b11.png?0.615379526161048)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b7.png?0.21338874533605479)  
 
 The first step in this sequence diagram is to get the list of applicable riders. There are a few options for using this information by the front end. As an example, it could display them as a list and pop-up a window for data entry when one of the riders is selected. Alternatively, the front end may require the user to add a new riders and then the rider list is used in a SELECT widget which allows the user to select from a dropdown list. In this example, we are assuming that the riders are displayed as list, and when selected, the required data input fields will be shown (i.e. the data input requirements are only shown when selected).
 
@@ -219,7 +219,7 @@ When the user is happy with the selected riders, validation is done to ensure th
 
 For the traditional products, when the riders are validated to be ok, the data capture is complete. The front-end can provide a summary page for the user to review the input (if input was done over a few pages) or if no review is required (a long page with all the data input), the front end application can allow the user to preview the table of benefits.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b6.png?0.7538046565682863)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b9.png?0.3489117077966788)  
 Using the table of benefits, the intermediary is then able to explain the values and discuss the results with the customer. The customer may choose to review his/her inputs and then re-generate the table of benefits. As discussed in the use case section of this document, the table of benefits (or chart) can show the amount of premium paid and the various benefits (survival benefit, bonus, death benefit, etc) based on the proposed insurance details.
 
 One of the possible outcomes is that the intermediary can choose to share the illustration (step 11), with the customer using social media (e.g. WhatsApp or WeChat). The illustration will contain information about the data captured, the table of benefits and also some static information about the features of the product i.e. textual data to explain the benefits in detail, the obligations, and the terms and conditions that are applicable.
@@ -234,12 +234,12 @@ Similarly, the Riders Input sequence diagram (section 2.6) will have the same fl
 
 After the riders have been selected, there is more data that needs to be captured for investment linked products. With investment products, there are options for the customer to top up their accounts with additional amount during the life of the insurance policy. As an example, the customer may be expecting to receive some money in a few years time (e.g. maturity of another investment) and would like to invest the money with this policy. Alternatively, the customer could have a need to withdraw some money from the policy, to fund the child's education. This information can be captured as top ups and withdrawals in the front end application.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b8.png?0.3602886546501347)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b3.png?0.12688958297803277)  
 In this sequence diagram, the front end will do some data capture on the top-ups and withdrawals (if any). For each top up and/or withdrawal, the year and amount is required. When the data is complete (or after each top-up or withdrawal), the eBaoTech product services can be used to validate the top-ups and withdrawals data. Based on the main product's definition, the validation will check for minimum and maximum amounts for the top-ups and withdrawals. Additionally, there may be rules that restrict the year of the withdrawals e.g. can only withdrawal after the 5th year.
 
 In the diagram above, there are separate calls to validateTopups and validateWithdrawals. This may be considered to be sub-optimal as two calls are made. The end points were designed for clarity and ease of use. An alternative would be to use the adhoc validator to trigger the two validators in a single request.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b3.png?0.14656310816835694)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b6.png?0.9221134326146361)  
 In this sequence diagram, the calls to POST /products/5312/validators/validateTopups and POST /products/5312/validators/validateWithdrawals are replaced by the single call to POST /products/5312/validators/adhoc. The end result of both sequence diagrams is the same.
 
 ##### 2.9 Fund Allocations
@@ -248,7 +248,7 @@ The final step in the quotation process for investment linked products is the da
 
 There is another consideration to note with respect to the fund allocation process i.e. there can be a need to differentiate the type of premium, i.e. the different types of premium may have a different allocation strategy. For an investment linked policy, there are three (3) possible types of premium i.e. (a) the regular premium (target premium / basic premium) (b) the recurrent single top-up premium, and (c) the ad-hoc top-up premium. This allows for maximum flexibility in terms of allocating premiums to the various funds. Of course the business may choose to simplify it and restrict the options for allocating the premiums to the various funds. A simplistic approach could be that all types of premiums have the same allocation percentages.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b9.png?0.8431169907909053)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6ed0e217342835d2d4e972b10.png?0.7474028137561184)  
 The call to validateFunds will trigger checks on the minimum fund allocation percentage (e.g. 10%). Additionally rules could be that the allocation percentages must be a multiple of 5%. Finally, the allocation percentages across all the funds must add up to 100% for each premium type, i.e. 100% for regular premium, 100% for recurrent single top-up and 100% for ad-hoc top-ups. The recurrent single top-ups and ad-hoc top-ups allocation percentages are only applicable if such premiums are available (entered in the main product and the top-ups UI's).
 
 At this stage, we are back to the point where are able to generate the illustration. The flow is exactly the same, just that the content is different, i.e. the illustration fields to preview are different, and the display of the illustration (plan) will be different.
