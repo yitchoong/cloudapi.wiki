@@ -46,20 +46,20 @@ Based on the above, let us look at how the eBao Cloud services can be leveraged 
 
 
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/14a74c04e7ac28ce7e93d6159d9d843299c515a628d490a42fda962ae371e49538d363577fef15f6dcea0f31581fc30b2.png?0.9842972431544077)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6fa0b276445dd305c0d9e0.png?0.11661798739463469)  
   If the client application provided insufficient data to create the prospect record, the cloud API would return an error response instead e.g. if the mobile number if not provided in the request to create a new prospect
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/14a74c04e7ac28ce7e93d6159d9d843299c515a628d490a42fda962ae371e49538d363577fef15f6dcea0f31581fc30b0.png?0.8594575057750631)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6fa0b276445dd305c0d9e1.png?0.047073147740697596)  
   Please note that the response HTTP status code is 400 which means that this is a user data error.
 
   A slight variation to the scenario is where the the prospect data is imported from the mobile device or from a third party service (e.g. CRM). In such a scenario, the front-end client application will need to implement additional functionality for the import. However, there is no impact to the eBao cloud service. The sequence diagram may look like the following:
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/14a74c04e7ac28ce7e93d6159d9d843299c515a628d490a42fda962ae371e49538d363577fef15f6dcea0f31581fc30b8.png?0.5473842092355743)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6fa0b276445dd305c0d9e2.png?0.07237766764093445)  
 
 ##### 2.2 Update of prospect information
 
   Continuing with the prospect, the intermediary has met up with Albert and he has agreed to a provide additional information about himself so that the intermediary can prepare a quotation for him. Since it is only for a quotation, only the basic information is required. The smoker status, occupation and birth date information was provided. The intermediary uses the front-end application to retrieve the prospect document for Albert Tan, so that the additional information can be updated into the prospect record.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/14a74c04e7ac28ce7e93d6159d9d843299c515a628d490a42fda962ae371e49538d363577fef15f6dcea0f31581fc30b5.png?0.9480409286647054)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6fa0b276445dd305c0d9e4.png?0.5404941437145785)  
 
 If Albert had been interested in a proposal, he would have needed to provide additional information, e.g. his nationality, religion, residential addresses, marital status, employment status etc, i.e. his personal data. The sequence diagram to show how the information is stored is still the same as the one above, i.e. we retrieve the record, enter the new information and tap on save.
 
@@ -67,7 +67,7 @@ If Albert had been interested in a proposal, he would have needed to provide add
 
 An alternate outcome could be that Albert is totally not interested in buying any insurance, and thus the intermediary decides to remove the prospect record in the system. The will be some controls for the removal of prospect data, e.g. if there exists quotations for the prospect, the deletion would not be allowed. In this case, there is no activity for Albert and his prospect record can be deleted.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/14a74c04e7ac28ce7e93d6159d9d843299c515a628d490a42fda962ae371e49538d363577fef15f6dcea0f31581fc30b4.png?0.37674975234693586)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6fa0b276445dd305c0d9e3.png?0.39728986427168866)  
 
 In the use cases described above, the conversation between the front-end application and the eBao Cloud service is as follows :
 
@@ -84,7 +84,7 @@ The idea is to fetch full information about each prospect up-front instead of ju
 
 In such a case, the sequence diagram for the deletion of the Albert Tan prospect record would be as follows:
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/14a74c04e7ac28ce7e93d6159d9d843299c515a628d490a42fda962ae371e49538d363577fef15f6dcea0f31581fc30b7.png?0.21712871734157901)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6fa0b276445dd305c0d9e8.png?0.342385943537856)  
 
 ##### 2.4 Bulk creation of prospects
 
@@ -92,12 +92,12 @@ Thus far, we have been looking at creating and maintenance of the prospect recor
 
 In such a scenario, we start from the insurer's perspective, i.e. they have a list of prospect records which they have assigned to their agents. For the purpose of this discussion, we will assume that the insurer has an application that can communicate with the eBao Cloud service.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/14a74c04e7ac28ce7e93d6159d9d843299c515a628d490a42fda962ae371e49538d363577fef15f6dcea0f31581fc30b1.png?0.47409670478527555)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6fa0b276445dd305c0d9e7.png?0.46824451016380486)  
 
 With this operation, the assignments are stored on the platform. As an example, imagine that the front-end application has a dashboard that is displayed upon login and it includes information about the assignment of prospects to the user. In such a scenario, the user (agent007), can choose to preview the assignments before accepting the assignments.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/14a74c04e7ac28ce7e93d6159d9d843299c515a628d490a42fda962ae371e49538d363577fef15f6dcea0f31581fc30b3.png?0.729295078065177)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6fa0b276445dd305c0d9e6.png?0.639681269444563)  
 
 To complete the loop, there may be cases of assignments which are not accepted by the intermediary. In such cases, after the expiry date of the assignments, the insurer may wish to retrieve the assignments that were "not taken up" (expired) and re-assign them.
 
-![](https://github.com/yitchoong/cloudapi/blob/master/assets/images/14a74c04e7ac28ce7e93d6159d9d843299c515a628d490a42fda962ae371e49538d363577fef15f6dcea0f31581fc30b6.png?0.9213956377887069)  
+![](https://github.com/yitchoong/cloudapi/blob/master/markdown/assets/14a74c04e7ac28ce7e93d6159d988428dec01be825cc8abc27948b22be77e18824d9235063af16f4d6fa0b276445dd305c0d9e5.png?0.23570705319706153)  
